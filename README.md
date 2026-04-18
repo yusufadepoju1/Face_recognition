@@ -2,10 +2,6 @@
 
 A modern, real-time Face Recognition Attendance System built with **Python**, **Flask**, and **OpenCV**. This system uses state-of-the-art face detection and recognition models (YuNet and SFace) to provide a seamless and professional attendance tracking experience.
 
-![Project Preview](https://img.shields.io/badge/Maintained%3F-yes-green.svg)
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![Flask](https://img.shields.io/badge/Flask-3.0.3-lightgrey.svg)
-![OpenCV](https://img.shields.io/badge/OpenCV-4.9.0-orange.svg)
 
 ## ✨ Features
 
