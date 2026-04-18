@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Face Attendance System</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <h2>Face<span>AI</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="live-feed">
+                    <div class="nav-item">
+                        <span class="icon">📷</span> <span class="nav-text">Live Feed</span>
+                    </div>
+                </li>
+                <li data-target="attendance-logs">
+                    <div class="nav-item">
+                        <span class="icon">📋</span> <span class="nav-text">Attendance Logs</span>
+                    </div>
+                </li>
+                <li data-target="register-user">
+                    <div class="nav-item">
+                        <span class="icon">➕</span> <span class="nav-text">Register User</span>
+                    </div>
+                </li>
+                <li data-target="batch-upload">
+                    <div class="nav-item">
+                        <span class="icon">📤</span> <span class="nav-text">Batch Upload</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div>
+                    <h1 id="page-title">Real-Time Dash</h1>
+                    <p class="subtitle">AI-powered facial recognition suite</p>
+                </div>
+                <div class="user-status glass-panel">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+            </header>
+
+            <div class="content-sections">
+                <!-- Live Feed Section -->
+                <section id="live-feed" class="view-section active glass-panel">
+                    <div class="card-header">
+                        <h2>Real-Time Recognition</h2>
+                        <div class="recording-indicator">
+                            <span class="dot"></span> Live
+                        </div>
+                    </div>
+                    <div class="video-container">
+                        <img src="{{ url_for('video_feed') }}" alt="Live Camera Feed" class="video-stream">
+                        <div class="scan-overlay"></div>
+                    </div>
+                </section>
+
+                <!-- Attendance Logs Section -->
+                <section id="attendance-logs" class="view-section glass-panel">
+                    <div class="card-header">
+                        <h2>Recent Attendance Logs</h2>
+                        <button id="refresh-logs" class="btn-icon">↻ Refresh</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Personnel Name</th>
+                                    <th>Timestamp</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-table-body">
+                                <tr><td colspan="4" class="text-center">Loading logs...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Register User Section -->
+                <section id="register-user" class="view-section glass-panel">
+                    <div class="card-header">
+                        <h2>Register New Face Record</h2>
+                    </div>
+                    <form id="register-form" class="styled-form">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" name="name" required placeholder="e.g. Jane Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-image">Facial Image</label>
+                            <div class="file-drop-area">
+                                <span class="fake-btn">Choose Image</span>
+                                <span class="file-msg">or drag and drop here</span>
+                                <input class="file-input" type="file" id="reg-image" name="image" accept="image/*" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" id="btn-register">
+                            <span class="btn-text">Register Identity</span>
+                        </button>
+                    </form>
+                    <div id="register-status" class="status-message"></div>
+                </section>
+
+                <!-- Batch Upload Section -->
+                <section id="batch-upload" class="view-section glass-panel">
+                    <div class="card-header">
+                        <h2>Batch Image Processing</h2>
+                        <p class="section-desc">Upload a group photo to scan and log attendees.</p>
+                    </div>
+                    <form id="batch-form" class="styled-form">
+                        <div class="form-group">
+                            <label for="batch-image">Upload Photo</label>
+                            <div class="file-drop-area">
+                                <span class="fake-btn">Choose Image</span>
+                                <span class="file-msg">or drag and drop here</span>
+                                <input class="file-input" type="file" id="batch-image" name="image" accept="image/*" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-secondary" id="btn-batch">
+                            <span class="btn-text">Process Image</span>
+                        </button>
+                    </form>
+                    <div id="batch-status" class="status-message"></div>
+                    
+                    <div class="result-container glass-panel" id="batch-result" style="display: none;">
+                        <h3>Analyzed Result</h3>
+                        <img id="batch-result-image" src="" alt="Processed Image" class="video-stream">
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
